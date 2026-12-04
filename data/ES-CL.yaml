@@ -1,0 +1,39 @@
+# Castilla y León, curso 2026-2027.
+# ORDEN EDU/478/2026, de 25 de mayo (BOCYL núm. 101, 28-05-2026, CV: BOCYL-D-28052026-101-28).
+# La Consejería publica además un ICS oficial; tests/fixtures/cyl-oficial.ics se usa para cuadrar.
+id: ES-CL
+name: Castilla y León
+subdivision: ES-CL
+course: 2026-2027
+sources:
+  orden:
+    title: "ORDEN EDU/478/2026, de 25 de mayo, por la que se aprueba el calendario escolar para el curso académico 2026-2027 (BOCYL-D-28052026-101-28)"
+    url: https://www.educa.jcyl.es/es/calendario-escolar-e1c54.ficheros/1893084-BOCYL-D-28052026-101-28.pdf
+    published: 2026-05-28
+    kind: copia_oficial
+    cve: BOCYL-D-28052026-101-28
+    sha256: d9b8c4560f279f0bb870417aaee83eb975481b25ca341730f95807c107dcea7d
+  ics:
+    title: "Calendario escolar 2026-27 (ICS de la Consejería de Educación)"
+    url: https://www.educa.jcyl.es/es/calendario-escolar-e1c54.ficheros/1920564-Calendario%20escolar%202026-27.ics
+    published: 2026-05-28
+    kind: datos_oficiales
+    sha256: e649c55453bd30253542bb05bf73f55622d393e0e6a403d9722e4673b8a40978
+notes:
+  - "La ESO que se cursa en colegios de primaria empieza el 9-09, como primaria; en los institutos, el 15-09."
+  - "2.º de bachillerato acaba el 21 de mayo de 2027; el fin de bachillerato que se exporta es el de 1.º (17 de junio)."
+  - "Los festivos de 2027 salen del calendario laboral de CyL (apartado sexto.b); el 23-04 se toma del ICS oficial de la Consejería. El 1-05 cae en sábado."
+  - "Fiestas locales: las dos de cada municipio, publicadas en el boletín de cada provincia."
+events:
+  - {type: inicio, start: 2026-09-09, levels: [infantil_primaria], name: "Inicio de las clases", source: orden, ref: "tercero"}
+  - {type: inicio, start: 2026-09-15, levels: [eso, bachillerato], name: "Inicio de las clases", source: orden, ref: "tercero"}
+  - {type: fin, start: 2027-06-24, levels: [infantil_primaria, eso], name: "Fin de las clases", source: orden, ref: "octavo"}
+  - {type: fin, start: 2027-06-17, levels: [bachillerato], name: "Fin de las clases (1.º de bachillerato; 2.º acaba el 21 de mayo)", source: orden, ref: "octavo"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional de España", source: orden, ref: "sexto.a"}
+  - {type: no_lectivo, start: 2026-10-30, name: "Día del Docente", source: orden, ref: "séptimo.a"}
+  - {type: festivo, start: 2026-11-02, name: "Todos los Santos (traslado)", source: orden, ref: "sexto.a"}
+  - {type: festivo, start: 2026-12-07, end: 2026-12-08, name: "Constitución (traslado) e Inmaculada", source: orden, ref: "sexto.a"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-10, name: "Vacaciones de Navidad", source: orden, ref: "quinto.a"}
+  - {type: no_lectivo, start: 2027-02-08, end: 2027-02-09, name: "Fiestas de Carnaval", source: orden, ref: "séptimo.b"}
+  - {type: vacaciones, start: 2027-03-20, end: 2027-03-30, name: "Vacaciones de Semana Santa", source: orden, ref: "quinto.b"}
+  - {type: festivo, start: 2027-04-23, name: "Día de Castilla y León", source: ics}

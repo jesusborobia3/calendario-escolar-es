@@ -1,0 +1,30 @@
+# Canarias, curso 2026-2027.
+# Resolución de 17 de marzo de 2026 (BOC núm. 61, 30-03-2026, BOC-A-2026-061-1025).
+id: ES-CN
+name: Canarias
+subdivision: ES-CN
+course: 2026-2027
+sources:
+  resolucion:
+    title: "Resolución de 17 de marzo de 2026, por la que se establece el calendario escolar y se dictan instrucciones para la organización y desarrollo de las actividades de comienzo y finalización del curso 2026-2027 (BOC-A-2026-061-1025)"
+    url: https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf
+    published: 2026-03-30
+    kind: boletin
+    sha256: 718f80810dc41de9e71ee18c04d421abdc38fff53549570363fae58184c8ae30
+notes:
+  - "2.º de bachillerato acaba las clases el 14 de mayo de 2027; el fin de bachillerato que se exporta es el de 1.º (18 de junio)."
+  - "Fiestas insulares (solo en su isla, no se exportan): Lanzarote y La Graciosa el 15-09, Fuerteventura el 18-09, El Hierro el 24-09 y La Gomera el 5-10. La de Gran Canaria (8-09) cae antes de las clases."
+  - "Los festivos de 2027 son los del calendario laboral de Canarias (apartado séptimo.1.b) y no se listan en la resolución."
+  - "No hay Carnaval autonómico: cada centro fija hasta 4 días de libre disposición (apartado octavo), que suelen caer en Carnaval."
+  - "Fiestas locales: las dos de cada municipio, publicadas en el BOC."
+events:
+  - {type: inicio, start: 2026-09-09, levels: [infantil_primaria], name: "Inicio de las clases", source: resolucion, ref: "tercero.4"}
+  - {type: inicio, start: 2026-09-10, levels: [eso], name: "Inicio de las clases", source: resolucion, ref: "tercero.4"}
+  - {type: inicio, start: 2026-09-11, levels: [bachillerato], name: "Inicio de las clases", source: resolucion, ref: "tercero.4"}
+  - {type: fin, start: 2027-06-22, levels: [infantil_primaria, eso], name: "Fin de las clases", source: resolucion, ref: "tercero.4"}
+  - {type: fin, start: 2027-06-18, levels: [bachillerato], name: "Fin de las clases (1.º de bachillerato; 2.º acaba el 14 de mayo)", source: resolucion, ref: "tercero.4"}
+  - {type: festivo, start: 2026-11-02, name: "Todos los Santos (traslado)", source: resolucion, ref: "séptimo.1.a"}
+  - {type: festivo, start: 2026-12-07, name: "Día del Enseñante y del Estudiante", source: resolucion, ref: "séptimo.3"}
+  - {type: festivo, start: 2026-12-08, name: "Inmaculada Concepción", source: resolucion, ref: "séptimo.1.a"}
+  - {type: vacaciones, start: 2026-12-22, end: 2027-01-07, name: "Vacaciones de Navidad", source: resolucion, ref: "sexto"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-26, name: "Vacaciones de Semana Santa", source: resolucion, ref: "sexto"}

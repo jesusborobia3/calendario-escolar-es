@@ -1,0 +1,26 @@
+# Asturias, curso 2026-2027.
+# Resolución de 13 de mayo de 2026, de la Consejería de Educación (BOPA núm. 103, 01-06-2026, cód. 2026-04361).
+id: ES-AS
+name: Principado de Asturias
+subdivision: ES-AS
+course: 2026-2027
+sources:
+  resolucion:
+    title: "Resolución de 13 de mayo de 2026, de la Consejería de Educación, por la que se aprueba el calendario escolar para el curso 2026-2027 (BOPA cód. 2026-04361)"
+    url: https://www.asturias.es/bopa/2026/06/01/2026-04361.pdf
+    published: 2026-06-01
+    kind: boletin
+    sha256: 0b2e1d98a23e1b26b524b49d60a2802c21252039567a9f1c584c155411177aa2
+notes:
+  - "La resolución da una sola fecha de fin (23 de junio) para infantil, primaria, ESO y bachillerato."
+  - "Además de lo listado, son no lectivas las fiestas nacionales y autonómicas y las dos locales de cada municipio (apartado 4.1). La resolución no las enumera y no se exportan."
+events:
+  - {type: inicio, start: 2026-09-09, name: "Inicio de las clases", source: resolucion, ref: "anexo I.2"}
+  - {type: fin, start: 2027-06-23, name: "Fin de las clases", source: resolucion, ref: "anexo I.2"}
+  - {type: no_lectivo, start: 2026-10-30, name: "Día no lectivo", source: resolucion, ref: "anexo I.4.1"}
+  - {type: no_lectivo, start: 2026-11-03, end: 2026-11-04, name: "Días no lectivos", source: resolucion, ref: "anexo I.4.1"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-10, name: "Vacaciones de Navidad", source: resolucion, ref: "anexo I.3"}
+  - {type: no_lectivo, start: 2027-02-08, end: 2027-02-09, name: "Días no lectivos (Carnaval)", source: resolucion, ref: "anexo I.4.1"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-28, name: "Vacaciones de Semana Santa", source: resolucion, ref: "anexo I.3"}
+  - {type: no_lectivo, start: 2027-04-30, name: "Día no lectivo", source: resolucion, ref: "anexo I.4.1"}
+  - {type: no_lectivo, start: 2027-05-03, name: "Día no lectivo", source: resolucion, ref: "anexo I.4.1"}

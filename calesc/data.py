@@ -4,6 +4,7 @@ Reglas (cada una tiene su test):
 - cada evento cita una fuente declarada en el archivo;
 - cada fuente es https, de un dominio oficial y trae fecha de publicación;
   una `copia_oficial` (PDF del boletín alojado en otra web pública) exige además el CVE;
+  `datos_oficiales` (ICS o dataset de la consejería) solo vale desde un dominio oficial;
 - las fechas caen dentro del curso (1-09 a 31-08) y `end` >= `start`;
 - cada nivel tiene exactamente un inicio y un fin, y el inicio va antes del fin;
 - vacaciones, festivos y no lectivos caen entre el primer inicio y el último fin;
@@ -24,7 +25,7 @@ DATA = ROOT / "data"
 LEVELS = ("infantil_primaria", "eso", "bachillerato")
 TYPES = ("inicio", "fin", "vacaciones", "festivo", "no_lectivo")
 PERIOD_TYPES = ("vacaciones", "festivo", "no_lectivo")
-KINDS = ("boletin", "resolucion", "copia_oficial")
+KINDS = ("boletin", "resolucion", "copia_oficial", "datos_oficiales")
 
 # Dominios de boletines y consejerías. Una web municipal solo vale como `copia_oficial` con CVE.
 OFFICIAL_DOMAINS = (
@@ -42,6 +43,9 @@ OFFICIAL_DOMAINS = (
     "jcyl.es",
     "educacionfpydeportes.gob.es",
     "juntaex.es",
+    "gobiernodecanarias.org",
+    "caib.es",
+    "euskadi.eus",
 )
 COPY_DOMAINS = ("paeria.cat", "alicante.es", "coruna.gal")
 

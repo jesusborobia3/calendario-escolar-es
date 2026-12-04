@@ -15,11 +15,15 @@ Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma o
 | Galicia | Orden de 4-06-2026 (DOG 110, 15-06-2026) | ✅ |
 | Extremadura | Resolución de 15-06-2026 (DOE 116) | ✅ |
 | Melilla | Resolución de la DG de Planificación y Gestión Educativa (10-06-2026) | ✅ |
+| Canarias | Resolución de 17-03-2026 (BOC 61, 30-03-2026) | ✅ |
+| Castilla y León | Orden EDU/478/2026 (BOCYL 101, 28-05-2026), cuadrada con el ICS de la Consejería | ✅ |
+| Principado de Asturias | Resolución de 13-05-2026 (BOPA 103, 01-06-2026) | ✅ |
+| País Vasco | Cada centro fija su calendario dentro de unos mínimos | no se publica (ver `data/gaps.yaml`) |
 | Resto (incluida Ceuta) | — | en `data/gaps.yaml` |
 
 ## Datos
 
-`data/<id>.yaml`: un archivo por ámbito. Cada evento tiene `type` (`inicio`, `fin`, `vacaciones`, `festivo`, `no_lectivo`), `start`, `end`, `levels` (`infantil_primaria`, `eso`, `bachillerato`; si falta, todos) y `source`, que apunta a una fuente con URL oficial, fecha de publicación y hash SHA-256 del PDF.
+`data/<id>.yaml`: un archivo por ámbito. Cada evento tiene `type` (`inicio`, `fin`, `vacaciones`, `festivo`, `no_lectivo`), `start`, `end`, `levels` (`infantil_primaria`, `eso`, `bachillerato`; si falta, todos) y `source`, que apunta a una fuente con URL oficial, fecha de publicación y hash SHA-256 del PDF. `kind: datos_oficiales` sirve para un ICS o dataset de la propia consejería.
 
 Qué no está: fiestas locales, días de libre disposición que elige cada centro y fiestas de 2027 que la orden no enumera. **Manda el calendario de tu centro.**
 

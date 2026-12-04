@@ -4,20 +4,18 @@
   name: Andalucía
   norm: "8 resoluciones de las delegaciones territoriales (mayo de 2026)"
   hint: "Portal de escolarización de la Junta"
-- id: ES-AS
-  name: Asturias
-  norm: "BOPA (posible 01-06-2026, 2026-04361)"
-  hint: "Confirmar que el BOPA citado es el calendario"
-- id: ES-CL
-  name: Castilla y León
-  norm: "Orden de calendario escolar 2026-2027 (BOCYL)"
-  hint: "La Junta publica iCal en datos abiertos"
 - {id: ES-AR, name: Aragón}
-- {id: ES-IB, name: Illes Balears}
-- {id: ES-CN, name: Canarias, hint: "BOC 2026/061/1025 aparece en búsquedas; comprobar"}
+- id: ES-IB
+  name: Illes Balears
+  norm: "Resolución de 27-03-2026 (BOIB 41, 31-03-2026), modificada el 25-06-2026 (BOIB 82, 30-06-2026)"
+  hint: "La modificación (eboibfront/pdf/es/2026/82/1222864) solo toca horarios, no fechas. Falta el PDF del BOIB 41: la página de la Conselleria da 404 desde la caja."
 - {id: ES-CB, name: Cantabria}
 - {id: ES-MC, name: Región de Murcia}
 - {id: ES-NC, name: Navarra}
-- {id: ES-PV, name: País Vasco}
+- id: ES-PV
+  name: País Vasco
+  norm: "Resoluciones de la Viceconsejería de Políticas Educativas (abril de 2026), una por etapa"
+  reason: "No hay calendario único: cada centro fija el suyo dentro de unos mínimos (clases no antes del 7-09 ni después del 18-06 en infantil y primaria; Navidad al menos del 24-12 al 06-01)."
+  hint: "euskadi.eus/contenidos/informacion/cee_organizacioncentros_calend/es_def/adjuntos/2026_2027/"
 - {id: ES-RI, name: La Rioja}
 - {id: ES-CE, name: Ceuta, hint: "El calendario de la Dirección Provincial (26-070-01-calendario-escolar-26-27-v1.pdf) da 404 el 04-12; falta la resolución del Ministerio para Ceuta (la de Melilla sí está)"}

@@ -58,6 +58,16 @@ def test_gaps_cover_the_rest_of_spain():
     ("ES-EX", "inicio", "bachillerato", "2026-09-11", "2026-09-11"),
     ("ES-EX", "no_lectivo", None, "2027-01-29", "2027-01-29"),
     ("ES-EX", "vacaciones", None, "2026-12-23", "2027-01-07"),
+    # Bloque 93
+    ("ES-CN", "inicio", "eso", "2026-09-10", "2026-09-10"),
+    ("ES-CN", "vacaciones", None, "2027-03-22", "2027-03-26"),
+    ("ES-CN", "festivo", None, "2026-12-07", "2026-12-07"),
+    ("ES-CL", "inicio", "eso", "2026-09-15", "2026-09-15"),
+    ("ES-CL", "fin", "infantil_primaria", "2027-06-24", "2027-06-24"),
+    ("ES-CL", "vacaciones", None, "2027-03-20", "2027-03-30"),
+    ("ES-AS", "fin", "bachillerato", "2027-06-23", "2027-06-23"),
+    ("ES-AS", "no_lectivo", None, "2026-11-03", "2026-11-04"),
+    ("ES-AS", "vacaciones", None, "2026-12-23", "2027-01-10"),
 ])
 def test_checked_dates(scope, typ, level, start, end):
     sc = next(s for s in load_all() if s.id == scope)
@@ -173,7 +183,8 @@ def test_every_source_has_hash():
 def test_back_to_school_after_easter():
     # Primer día lectivo tras Semana Santa / Pascua, comprobado en cada texto oficial.
     expected = {"ES-VC": dt.date(2027, 4, 6), "ES-ML": dt.date(2027, 4, 5),
-                "ES-GA": dt.date(2027, 3, 30), "ES-EX": dt.date(2027, 3, 30), "ES-MD": dt.date(2027, 3, 30)}
+                "ES-GA": dt.date(2027, 3, 30), "ES-EX": dt.date(2027, 3, 30), "ES-MD": dt.date(2027, 3, 30),
+                "ES-CN": dt.date(2027, 3, 29), "ES-CL": dt.date(2027, 3, 31), "ES-AS": dt.date(2027, 3, 29)}
     for sc in load_all():
         if sc.id not in expected:
             continue
@@ -188,3 +199,51 @@ def test_back_to_school_after_easter():
         while d in off or d.weekday() >= 5:
             d += dt.timedelta(days=1)
         assert d == expected[sc.id], sc.id
+
+
+def _ics_events(path):
+    """Lee DTSTART/DTEND (fechas) y SUMMARY de un ICS sencillo, con líneas plegadas."""
+    text = path.read_text(encoding="utf-8").replace("\r\n ", "").replace("\n ", "")
+    out, cur = [], {}
+    for line in text.splitlines():
+        if line.startswith("BEGIN:VEVENT"):
+            cur = {}
+        elif line.startswith("DTSTART"):
+            cur["start"] = dt.datetime.strptime(line.split(":")[-1][:8], "%Y%m%d").date()
+        elif line.startswith("DTEND"):
+            cur["end"] = dt.datetime.strptime(line.split(":")[-1][:8], "%Y%m%d").date() - dt.timedelta(days=1)
+        elif line.startswith("SUMMARY"):
+            cur["summary"] = line.split(":", 1)[1]
+        elif line.startswith("END:VEVENT"):
+            out.append(cur)
+    return out
+
+
+def test_cyl_matches_official_ics():
+    # Todo periodo no lectivo nuestro de CyL aparece igual en el ICS de la Consejería.
+    from pathlib import Path
+    ics = _ics_events(Path(__file__).parent / "fixtures" / "cyl-oficial.ics")
+    official = {(e["start"], e["end"]) for e in ics}
+    days = {d for e in ics for d in [e["start"]]}
+    cl = next(s for s in load_all() if s.id == "ES-CL")
+    for e in cl.events:
+        if e.type in ("vacaciones", "no_lectivo"):
+            assert (e.start, e.end) in official, e.name
+        elif e.type == "festivo":
+            d = e.start
+            while d <= e.end:
+                assert d in days, (e.name, d)
+                d += dt.timedelta(days=1)
+        else:
+            assert e.start in days, e.name
+
+
+def test_datos_oficiales_needs_official_domain():
+    r = raw("ES-CL.yaml")
+    r["sources"]["ics"]["url"] = "https://calendarios.example.com/cyl.ics"
+    assert any("dominio oficial" in e for e in errs_of(r))
+
+
+def test_basque_country_is_a_gap_with_reason():
+    pv = next(g for g in load_gaps() if g["id"] == "ES-PV")
+    assert "centro" in pv["reason"]
