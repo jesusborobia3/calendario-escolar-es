@@ -22,7 +22,8 @@ def test_real_data_is_valid():
 
 def test_scopes_loaded():
     ids = {s.id for s in load_all()}
-    assert {"ES-MD", "ES-CT", "ES-CM-AB", "ES-CM-CR", "ES-CM-CU", "ES-CM-GU", "ES-CM-TO"} <= ids
+    assert {"ES-MD", "ES-CT", "ES-CM-AB", "ES-CM-CR", "ES-CM-CU", "ES-CM-GU", "ES-CM-TO",
+            "ES-VC", "ES-GA", "ES-ML", "ES-EX"} <= ids
 
 
 def test_gaps_cover_the_rest_of_spain():
@@ -44,6 +45,19 @@ def test_gaps_cover_the_rest_of_spain():
     ("ES-CT", "fin", "bachillerato", "2027-06-17", "2027-06-17"),
     ("ES-CM-TO", "vacaciones", None, "2026-12-23", "2027-01-08"),
     ("ES-CM-CU", "no_lectivo", None, "2027-05-28", "2027-05-28"),
+    # Bloque 92
+    ("ES-VC", "inicio", "infantil_primaria", "2026-09-09", "2026-09-09"),
+    ("ES-VC", "vacaciones", None, "2027-03-25", "2027-04-05"),
+    ("ES-VC", "festivo", None, "2026-10-09", "2026-10-09"),
+    ("ES-GA", "fin", "eso", "2027-06-21", "2027-06-21"),
+    ("ES-GA", "vacaciones", None, "2027-02-08", "2027-02-10"),
+    ("ES-GA", "no_lectivo", None, "2026-12-07", "2026-12-07"),
+    ("ES-ML", "fin", "infantil_primaria", "2027-06-23", "2027-06-23"),
+    ("ES-ML", "vacaciones", None, "2027-03-22", "2027-03-26"),
+    ("ES-ML", "no_lectivo", None, "2027-03-29", "2027-04-02"),
+    ("ES-EX", "inicio", "bachillerato", "2026-09-11", "2026-09-11"),
+    ("ES-EX", "no_lectivo", None, "2027-01-29", "2027-01-29"),
+    ("ES-EX", "vacaciones", None, "2026-12-23", "2027-01-07"),
 ])
 def test_checked_dates(scope, typ, level, start, end):
     sc = next(s for s in load_all() if s.id == scope)
@@ -154,3 +168,23 @@ def test_every_source_has_hash():
     for sc in load_all():
         for s in sc.sources.values():
             assert len(s.get("sha256", "")) == 64
+
+
+def test_back_to_school_after_easter():
+    # Primer día lectivo tras Semana Santa / Pascua, comprobado en cada texto oficial.
+    expected = {"ES-VC": dt.date(2027, 4, 6), "ES-ML": dt.date(2027, 4, 5),
+                "ES-GA": dt.date(2027, 3, 30), "ES-EX": dt.date(2027, 3, 30), "ES-MD": dt.date(2027, 3, 30)}
+    for sc in load_all():
+        if sc.id not in expected:
+            continue
+        off = set()
+        for e in sc.events:
+            if e.type in ("vacaciones", "no_lectivo", "festivo"):
+                d = e.start
+                while d <= e.end:
+                    off.add(d)
+                    d += dt.timedelta(days=1)
+        d = dt.date(2027, 3, 25)  # dentro de las vacaciones en los cinco
+        while d in off or d.weekday() >= 5:
+            d += dt.timedelta(days=1)
+        assert d == expected[sc.id], sc.id

@@ -1,0 +1,29 @@
+# Comunitat Valenciana, curso 2026-2027.
+# Resolución de 15 de junio de 2026, de la Dirección General de Centros Docentes (DOGV núm. 10387, 18-06-2026).
+id: ES-VC
+name: Comunitat Valenciana
+subdivision: ES-VC
+course: 2026-2027
+sources:
+  resolucion:
+    title: "RESOLUCIÓN de 15 de junio de 2026, de la Dirección General de Centros Docentes, por la que se fija el calendario escolar del curso académico 2026-2027 en la Comunitat Valenciana"
+    # La URL sin sufijo da 404; la versión en castellano lleva `_es`.
+    url: https://dogv.gva.es/datos/2026/06/18/pdf/2026_20810_es.pdf
+    published: 2026-06-18
+    kind: boletin
+    cve: DOGV-C-2026-20810
+    sha256: 2b8f531971492242d1291a1ce4ef6a23793ad560b33b5fcbbf96906b35db9eff
+notes:
+  - "Cada ayuntamiento puede proponer hasta 3 días no lectivos locales (apartado sexto): no están incluidos."
+  - "La resolución solo enumera 4 festivos no lectivos; el 1 de noviembre de 2026 cae en domingo."
+events:
+  - {type: inicio, start: 2026-09-09, levels: [infantil_primaria], name: "Inicio de las clases", source: resolucion, ref: "primero.1"}
+  - {type: inicio, start: 2026-09-09, levels: [eso, bachillerato], name: "Inicio de las clases", source: resolucion, ref: "primero.2"}
+  - {type: fin, start: 2027-06-18, levels: [infantil_primaria], name: "Fin de las clases", source: resolucion, ref: "primero.1"}
+  - {type: fin, start: 2027-06-18, levels: [eso, bachillerato], name: "Fin de las clases (2.º de bachillerato según la PAU)", source: resolucion, ref: "primero.2"}
+  - {type: festivo, start: 2026-10-09, name: "Día de la Comunitat Valenciana", source: resolucion, ref: "quinto"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional de España", source: resolucion, ref: "quinto"}
+  - {type: festivo, start: 2026-12-08, name: "Inmaculada Concepción", source: resolucion, ref: "quinto"}
+  - {type: vacaciones, start: 2026-12-22, end: 2027-01-06, name: "Vacaciones de Navidad", source: resolucion, ref: "cuarto.1"}
+  - {type: festivo, start: 2027-03-19, name: "San José", source: resolucion, ref: "quinto"}
+  - {type: vacaciones, start: 2027-03-25, end: 2027-04-05, name: "Vacaciones de Pascua", source: resolucion, ref: "cuarto.2"}

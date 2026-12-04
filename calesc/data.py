@@ -41,6 +41,7 @@ OFFICIAL_DOMAINS = (
     "asturias.es",
     "jcyl.es",
     "educacionfpydeportes.gob.es",
+    "juntaex.es",
 )
 COPY_DOMAINS = ("paeria.cat", "alicante.es", "coruna.gal")
 

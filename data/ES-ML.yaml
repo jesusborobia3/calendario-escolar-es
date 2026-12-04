@@ -1,0 +1,32 @@
+# Melilla, curso 2026-2027.
+# Resolución del Director General de Planificación y Gestión Educativa (Ministerio de Educación, FP y Deportes), firmada el 10-06-2026.
+id: ES-ML
+name: Melilla
+subdivision: ES-ML
+course: 2026-2027
+sources:
+  resolucion:
+    title: "Resolución del Director General de Planificación y Gestión Educativa por la que se establece el calendario escolar para el curso 2026-2027 en los centros docentes no universitarios de la ciudad de Melilla"
+    url: https://www.educacionfpydeportes.gob.es/dam/jcr:97a96fff-bae7-4388-a5ec-bb6b7e564abc/resolucion-calendario-escolar-26-27.pdf
+    published: 2026-06-10
+    kind: resolucion
+    csv: GEN-6a35-2422-fe96-dad4-f492-c112-3fdf-3125
+    sha256: 7590c2e5fc2509fdc0e631d5a04f0936498afa2b0b99d76d317bc2fde868f129
+notes:
+  - "El 8 de septiembre (Virgen de la Victoria) también es no lectivo, pero cae antes del inicio de las clases."
+  - "El fin de Ramadán (9 de marzo) y el Eid al-Adha (17 de mayo) dependen de la luna; la Dirección Provincial los da como fechas aproximadas."
+  - "Los días de libre disposición los fija la propia resolución para todos los centros."
+events:
+  - {type: inicio, start: 2026-09-09, levels: [infantil_primaria, eso, bachillerato], name: "Inicio de las clases", source: resolucion, ref: "Inicio de las actividades lectivas"}
+  - {type: fin, start: 2027-06-23, levels: [infantil_primaria, eso, bachillerato], name: "Fin de las clases (2.º de bachillerato según la PAU)", source: resolucion, ref: "Final de curso"}
+  - {type: festivo, start: 2026-09-17, name: "Día de Melilla", source: resolucion, ref: "Festividades 2026"}
+  - {type: no_lectivo, start: 2026-09-21, name: "Día de libre disposición", source: resolucion, ref: "Festividades 2026"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional de España", source: resolucion, ref: "Festividades 2026"}
+  - {type: no_lectivo, start: 2026-11-02, name: "Día de libre disposición", source: resolucion, ref: "Festividades 2026"}
+  - {type: festivo, start: 2026-12-07, end: 2026-12-08, name: "Constitución (trasladado) e Inmaculada", source: resolucion, ref: "Festividades 2026"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-07, name: "Vacaciones de Navidad", source: resolucion, ref: "Vacaciones"}
+  - {type: no_lectivo, start: 2027-01-08, name: "Día de libre disposición", source: resolucion, ref: "Festividades 2027"}
+  - {type: festivo, start: 2027-03-09, name: "Fin del Ramadán", source: resolucion, ref: "Festividades 2027"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-26, name: "Vacaciones de Semana Santa", source: resolucion, ref: "Vacaciones"}
+  - {type: no_lectivo, start: 2027-03-29, end: 2027-04-02, name: "Días de libre disposición", source: resolucion, ref: "Festividades 2027"}
+  - {type: festivo, start: 2027-05-17, name: "Fiesta del Sacrificio (Eid al-Adha)", source: resolucion, ref: "Festividades 2027"}

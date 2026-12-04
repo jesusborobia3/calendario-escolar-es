@@ -1,0 +1,26 @@
+# Galicia, curso 2026-2027.
+# Orden de 4 de junio de 2026 (DOG núm. 110, 15-06-2026). La prensa la cita a veces como «de 14 de junio».
+id: ES-GA
+name: Galicia
+subdivision: ES-GA
+course: 2026-2027
+sources:
+  orden:
+    title: "ORDEN de 4 de junio de 2026 por la que se aprueba el calendario escolar para el curso 2026/27 en los centros docentes sostenidos con fondos públicos en la Comunidad Autónoma de Galicia"
+    # Copia íntegra del PDF del DOG (versión en castellano, con el CVE-DOG en cada página) en la web del Ayuntamiento de A Coruña.
+    url: https://www.coruna.gal/descarga/1453921314408/orden-de-14-de-junio_calendario-escolar-2026_27.pdf
+    published: 2026-06-15
+    kind: copia_oficial
+    cve: "CVE-DOG: 44zrdol2-rmr8-6pg9-28m5-8dv2jcme8pm0"
+    sha256: e2da7677c6cd596c765594cb4fe828a888f36f2ea48507552569416fe722d4c9
+notes:
+  - "Las fiestas estatales, las de Galicia y las locales son no lectivas (art. 7.1), pero la orden no las enumera: no están incluidas."
+  - "Cada centro puede pedir uno o dos días no lectivos si sus fiestas locales no caen en día lectivo (art. 7.2)."
+  - "En 2.º de bachillerato las clases acaban según las fechas de la PAU (art. 5.1)."
+events:
+  - {type: inicio, start: 2026-09-09, levels: [infantil_primaria, eso, bachillerato], name: "Inicio de las clases", source: orden, ref: "5.1"}
+  - {type: fin, start: 2027-06-21, levels: [infantil_primaria, eso, bachillerato], name: "Fin de las clases", source: orden, ref: "5.1"}
+  - {type: no_lectivo, start: 2026-12-07, name: "Día de la Enseñanza", source: orden, ref: "7.3"}
+  - {type: vacaciones, start: 2026-12-22, end: 2027-01-07, name: "Vacaciones de Navidad", source: orden, ref: "6"}
+  - {type: vacaciones, start: 2027-02-08, end: 2027-02-10, name: "Vacaciones de Entroido", source: orden, ref: "6"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-29, name: "Vacaciones de Semana Santa", source: orden, ref: "6"}

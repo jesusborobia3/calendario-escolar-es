@@ -11,7 +11,11 @@ Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma o
 | Comunidad de Madrid | Orden 2034/2026 (BOCM 04-06-2026) | ✅ |
 | Cataluña | Ordre EDF/66/2026 (DOGC 9653) | ✅ |
 | Castilla-La Mancha (5 provincias) | Resoluciones provinciales (Orden 79/2026) | ✅ |
-| Resto | — | en `data/gaps.yaml` |
+| Comunitat Valenciana | Resolución de 15-06-2026 (DOGV 10387) | ✅ |
+| Galicia | Orden de 4-06-2026 (DOG 110, 15-06-2026) | ✅ |
+| Extremadura | Resolución de 15-06-2026 (DOE 116) | ✅ |
+| Melilla | Resolución de la DG de Planificación y Gestión Educativa (10-06-2026) | ✅ |
+| Resto (incluida Ceuta) | — | en `data/gaps.yaml` |
 
 ## Datos
 

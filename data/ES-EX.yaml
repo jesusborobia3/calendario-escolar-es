@@ -1,0 +1,29 @@
+# Extremadura, curso 2026-2027.
+# Resolución de 15 de junio de 2026, de la Secretaría General de Educación (DOE núm. 116, 18-06-2026).
+id: ES-EX
+name: Extremadura
+subdivision: ES-EX
+course: 2026-2027
+sources:
+  resolucion:
+    title: "RESOLUCIÓN de 15 de junio de 2026, de la Secretaría General de Educación, por la que se aprueba el calendario escolar para el curso 2026/2027 (2026061567)"
+    url: https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf
+    published: 2026-06-18
+    kind: boletin
+    sha256: ef6a59623024b89ec5f1c73e27bbd1508a562770e89a2fcfbb0e76a24d69f16d
+notes:
+  - "2.º de bachillerato empieza el 11 de septiembre y acaba las clases el 7 de mayo de 2027."
+  - "Las fiestas locales y las de la comunidad que fije el DOE son no lectivas, y cada centro elige un Día del Centro (lectivo): no están incluidos."
+  - "No se incluyen los festivos que caen en fin de semana (1-11, 6-12, 1-05), antes del curso (8-09) o dentro de las vacaciones (6-01)."
+events:
+  - {type: inicio, start: 2026-09-10, levels: [infantil_primaria, eso], name: "Inicio de las clases", source: resolucion, ref: "tercero.3"}
+  - {type: inicio, start: 2026-09-11, levels: [bachillerato], name: "Inicio de las clases", source: resolucion, ref: "tercero.3"}
+  - {type: fin, start: 2027-06-18, levels: [infantil_primaria, eso], name: "Fin de las clases", source: resolucion, ref: "tercero.3"}
+  - {type: fin, start: 2027-06-17, levels: [bachillerato], name: "Fin de las clases (1.º de bachillerato; 2.º acaba el 7 de mayo)", source: resolucion, ref: "tercero.3"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional de España", source: resolucion, ref: "sexto.3"}
+  - {type: festivo, start: 2026-11-02, name: "Lunes siguiente a Todos los Santos", source: resolucion, ref: "sexto.3"}
+  - {type: festivo, start: 2026-12-07, end: 2026-12-08, name: "Lunes siguiente a la Constitución e Inmaculada", source: resolucion, ref: "sexto.3"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-07, name: "Vacaciones de Navidad", source: resolucion, ref: "sexto.2"}
+  - {type: no_lectivo, start: 2027-01-29, name: "Día del Docente", source: resolucion, ref: "sexto.3"}
+  - {type: no_lectivo, start: 2027-02-08, end: 2027-02-09, name: "Carnavales", source: resolucion, ref: "sexto.3"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-29, name: "Vacaciones de Semana Santa", source: resolucion, ref: "sexto.2"}
