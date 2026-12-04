@@ -1,0 +1,28 @@
+# Cataluña, curso 2026-2027.
+# Ordre EDF/66/2026 (DOGC núm. 9653, 27-04-2026, CVE-DOGC-A-26113047-2026).
+id: ES-CT
+name: Cataluña
+subdivision: ES-CT
+course: 2026-2027
+sources:
+  ordre:
+    title: "Ordre EDF/66/2026, de 22 d'abril, calendari escolar dels cursos 2026-2027, 2027-2028 i 2028-2029"
+    # Copia íntegra del PDF del DOGC (lleva el CVE en cada página) en la web educativa del Ayuntamiento de Lleida.
+    url: https://educacio.paeria.cat/ca/escolaritzacio/copy_of_calendari-escolar/ordre-edf662026-de-22-dabril-per-la-qual-sestableix-el-calendari-escolar-dels-cursos-2026-2027-2027-2028-2028-2029.pdf
+    published: 2026-04-27
+    kind: copia_oficial
+    cve: CVE-DOGC-A-26113047-2026
+    sha256: e3b9d55d48f12319a17aa45ab14ae6e45e8f3367ce4024300434ef01840061f6
+notes:
+  - "Cada centro elige 4 días de libre disposición: no están incluidos."
+  - "Las fiestas laborales y locales no están incluidas (la orden no las enumera)."
+  - "El inicio es el 8 de septiembre «o el día laborable siguiente si es festivo»; el 8-09-2026 es martes."
+events:
+  - {type: inicio, start: 2026-09-08, levels: [infantil_primaria], name: "Inicio de las clases", source: ordre, ref: "3.2.a"}
+  - {type: inicio, start: 2026-09-08, levels: [eso], name: "Inicio de las clases", source: ordre, ref: "4.2.a"}
+  - {type: inicio, start: 2026-09-08, levels: [bachillerato], name: "Inicio de las clases", source: ordre, ref: "6.2.a"}
+  - {type: fin, start: 2027-06-21, levels: [infantil_primaria], name: "Fin de las clases", source: ordre, ref: "3.2.b"}
+  - {type: fin, start: 2027-06-21, levels: [eso], name: "Fin de las clases", source: ordre, ref: "4.2.b"}
+  - {type: fin, start: 2027-06-17, levels: [bachillerato], name: "Fin de las clases de 1.º de bachillerato", source: ordre, ref: "6.2.b"}
+  - {type: vacaciones, start: 2026-12-22, end: 2027-01-07, name: "Vacaciones de Navidad", source: ordre, ref: "3.4.a"}
+  - {type: vacaciones, start: 2027-03-20, end: 2027-03-29, name: "Vacaciones de Semana Santa", source: ordre, ref: "3.4.a"}

@@ -1,0 +1,28 @@
+import sys
+
+from .data import LEVELS, load_all, load_gaps, validate_all
+
+
+def main(argv=None):
+    argv = argv if argv is not None else sys.argv[1:]
+    cmd = argv[0] if argv else "validate"
+    if cmd == "validate":
+        errs = validate_all()
+        for e in errs:
+            print("ERROR", e)
+        n = len(load_all())
+        print(f"{n} ámbitos, {len(load_gaps())} pendientes, {len(errs)} errores")
+        return 1 if errs else 0
+    if cmd == "summary":
+        for sc in load_all():
+            ini = {lv: e.start for e in sc.events if e.type == "inicio" for lv in e.levels}
+            fin = {lv: e.start for e in sc.events if e.type == "fin" for lv in e.levels}
+            xmas = next((e for e in sc.events if e.type == "vacaciones" and e.start.month == 12), None)
+            print(f"{sc.id:10} {ini.get(LEVELS[0])} → {fin.get(LEVELS[0])}  Navidad {xmas.start} – {xmas.end}")
+        return 0
+    print("uso: python -m calesc [validate|summary]")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

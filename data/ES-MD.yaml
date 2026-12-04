@@ -1,0 +1,32 @@
+# Comunidad de Madrid, curso 2026-2027.
+# Todas las fechas salen de la Orden 2034/2026 (BOCM n.º 131, 04-06-2026).
+id: ES-MD
+name: Comunidad de Madrid
+subdivision: ES-MD
+course: 2026-2027
+sources:
+  orden:
+    title: "ORDEN 2034/2026, de 25 de mayo, calendario escolar 2026/2027 (centros sostenidos con fondos públicos)"
+    url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF
+    published: 2026-06-04
+    kind: boletin
+    sha256: eab030dc5efa58f5d6afbb8e8936ff844bcb2180b07b4a727e887a84530dbafb
+notes:
+  - "Las fiestas locales de cada municipio y las de 2027 (que no fija la orden) no están incluidas."
+  - "Los centros concertados pueden cambiar uno de los días no lectivos por el del patrono del centro (apartado 5.2.2)."
+  - "La Navidad oficial acaba el 6 de enero, pero el 7 y el 8 son no lectivos: las clases vuelven el lunes 11 de enero de 2027."
+events:
+  - {type: inicio, start: 2026-09-07, levels: [infantil_primaria], name: "Inicio de las clases", source: orden, ref: "2.2.2"}
+  - {type: inicio, start: 2026-09-08, levels: [eso, bachillerato], name: "Inicio de las clases", source: orden, ref: "3.2.1"}
+  - {type: fin, start: 2027-06-18, levels: [infantil_primaria], name: "Fin de las clases", source: orden, ref: "2.2.2"}
+  - {type: fin, start: 2027-06-18, levels: [eso, bachillerato], name: "Fin de las clases (2.º de bachillerato según la PAU)", source: orden, ref: "3.2.1"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional", source: orden, ref: "5.2.1"}
+  - {type: festivo, start: 2026-11-02, name: "Día siguiente a Todos los Santos", source: orden, ref: "5.2.1"}
+  - {type: festivo, start: 2026-12-07, end: 2026-12-08, name: "Festivos del 7 y 8 de diciembre", source: orden, ref: "5.2.1"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-06, name: "Vacaciones de Navidad", source: orden, ref: "5.1.1"}
+  - {type: no_lectivo, start: 2027-01-07, end: 2027-01-08, name: "Días no lectivos", source: orden, ref: "5.2.2"}
+  - {type: no_lectivo, start: 2027-02-12, name: "Día no lectivo", source: orden, ref: "5.2.2"}
+  - {type: no_lectivo, start: 2027-02-15, name: "Día no lectivo", source: orden, ref: "5.2.2"}
+  - {type: no_lectivo, start: 2027-03-19, name: "Día no lectivo", source: orden, ref: "5.2.2"}
+  - {type: vacaciones, start: 2027-03-20, end: 2027-03-28, name: "Vacaciones de Semana Santa", source: orden, ref: "5.1.2"}
+  - {type: no_lectivo, start: 2027-03-29, name: "Día no lectivo", source: orden, ref: "5.2.2"}

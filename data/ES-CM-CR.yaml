@@ -1,0 +1,28 @@
+# Castilla-La Mancha, provincia de Ciudad Real, curso 2026-2027.
+# Resolución de la Delegación Provincial de Ciudad Real que desarrolla la Orden 79/2026, de 26 de mayo.
+id: ES-CM-CR
+name: "Castilla-La Mancha · Ciudad Real"
+subdivision: ES-CM
+province: ES-CR
+course: 2026-2027
+sources:
+  resolucion:
+    title: "Resolución de la Delegación Provincial de Ciudad Real, calendario escolar provincial 2026/2027"
+    url: https://educacion.castillalamancha.es/sites/default/files/2026-06/RESOLUCI%C3%93N%20CALENDARIO%20ESCOLAR%20PROVINCIAL%20CIUDAD%20REAL%2026-27.pdf
+    published: 2026-06-25
+    kind: resolucion
+    sha256: 2ae5c795f2b88a664a6b2de6a02a477df808ee7a959f8d07cf77ae6c367e0c6e
+notes:
+  - "Las dos fiestas locales de cada municipio no están incluidas."
+  - "El 8 y 9 de febrero son los días de libre disposición por defecto; un municipio puede pedir moverlos."
+  - "La resolución tiene fecha de firma; 2026-06-25 es esa fecha, no la de publicación en el DOCM."
+events:
+  - {type: inicio, start: 2026-09-08, levels: [infantil_primaria, eso, bachillerato], name: "Inicio de las clases", source: resolucion}
+  - {type: fin, start: 2027-06-22, levels: [infantil_primaria, eso], name: "Fin de las clases", source: resolucion}
+  - {type: fin, start: 2027-06-22, levels: [bachillerato], name: "Fin de las clases (2.º de bachillerato según la PAU)", source: resolucion}
+  - {type: no_lectivo, start: 2026-11-20, name: "Día de la Enseñanza", source: resolucion}
+  - {type: no_lectivo, start: 2026-12-07, name: "Día no lectivo", source: resolucion}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-08, name: "Vacaciones de Navidad", source: resolucion}
+  - {type: no_lectivo, start: 2027-02-08, end: 2027-02-09, name: "Días de libre disposición (Carnaval)", source: resolucion}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-29, name: "Vacaciones de Semana Santa", source: resolucion}
+  - {type: no_lectivo, start: 2027-05-28, name: "Día no lectivo", source: resolucion}

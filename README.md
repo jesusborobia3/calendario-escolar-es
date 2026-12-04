@@ -1,0 +1,35 @@
+# calendario-escolar-es
+
+School calendar 2026-2027 for each Spanish region (and province where it differs), with the official source of every date. ICS feeds, JSON and an OpenHolidays-style CSV are coming next.
+
+Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma oficial (BOCM, DOGC, resoluciones provinciales…) de cada fecha.
+
+## Estado
+
+| Ámbito | Norma | Estado |
+|---|---|---|
+| Comunidad de Madrid | Orden 2034/2026 (BOCM 04-06-2026) | ✅ |
+| Cataluña | Ordre EDF/66/2026 (DOGC 9653) | ✅ |
+| Castilla-La Mancha (5 provincias) | Resoluciones provinciales (Orden 79/2026) | ✅ |
+| Resto | — | en `data/gaps.yaml` |
+
+## Datos
+
+`data/<id>.yaml`: un archivo por ámbito. Cada evento tiene `type` (`inicio`, `fin`, `vacaciones`, `festivo`, `no_lectivo`), `start`, `end`, `levels` (`infantil_primaria`, `eso`, `bachillerato`; si falta, todos) y `source`, que apunta a una fuente con URL oficial, fecha de publicación y hash SHA-256 del PDF.
+
+Qué no está: fiestas locales, días de libre disposición que elige cada centro y fiestas de 2027 que la orden no enumera. **Manda el calendario de tu centro.**
+
+## Validar
+
+```
+pip install -r requirements.txt
+python -m calesc validate
+python -m calesc summary
+pytest
+```
+
+El validador rechaza fechas sin fuente oficial, solapes, fines antes de inicios y eventos fuera del curso.
+
+## Licencia
+
+Código: MIT. Datos: CC BY 4.0. Las fechas proceden de boletines oficiales.

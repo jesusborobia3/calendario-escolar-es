@@ -1,0 +1,156 @@
+import copy
+import datetime as dt
+
+import pytest
+import yaml
+
+from calesc.data import DATA, load_all, load_gaps, parse_scope, validate_all, validate_scope
+
+
+def raw(name):
+    with open(DATA / name, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def errs_of(r):
+    return validate_scope(parse_scope(r))
+
+
+def test_real_data_is_valid():
+    assert validate_all() == []
+
+
+def test_scopes_loaded():
+    ids = {s.id for s in load_all()}
+    assert {"ES-MD", "ES-CT", "ES-CM-AB", "ES-CM-CR", "ES-CM-CU", "ES-CM-GU", "ES-CM-TO"} <= ids
+
+
+def test_gaps_cover_the_rest_of_spain():
+    covered = {s.subdivision for s in load_all()}
+    pending = {g["id"] for g in load_gaps()}
+    # 17 comunidades + Ceuta y Melilla
+    assert len(covered | pending) == 19
+    assert not covered & pending
+
+
+# Fechas comprobadas a mano en el texto oficial (bloque 91).
+@pytest.mark.parametrize("scope,typ,level,start,end", [
+    ("ES-MD", "inicio", "infantil_primaria", "2026-09-07", "2026-09-07"),
+    ("ES-MD", "inicio", "eso", "2026-09-08", "2026-09-08"),
+    ("ES-MD", "fin", "eso", "2027-06-18", "2027-06-18"),
+    ("ES-MD", "vacaciones", None, "2026-12-23", "2027-01-06"),
+    ("ES-MD", "no_lectivo", None, "2027-01-07", "2027-01-08"),
+    ("ES-CT", "vacaciones", None, "2026-12-22", "2027-01-07"),
+    ("ES-CT", "fin", "bachillerato", "2027-06-17", "2027-06-17"),
+    ("ES-CM-TO", "vacaciones", None, "2026-12-23", "2027-01-08"),
+    ("ES-CM-CU", "no_lectivo", None, "2027-05-28", "2027-05-28"),
+])
+def test_checked_dates(scope, typ, level, start, end):
+    sc = next(s for s in load_all() if s.id == scope)
+    hits = [e for e in sc.events if e.type == typ and (level is None or level in e.levels)
+            and e.start == dt.date.fromisoformat(start)]
+    assert hits and hits[0].end == dt.date.fromisoformat(end)
+
+
+def test_madrid_back_to_school_after_christmas_is_monday_11():
+    sc = next(s for s in load_all() if s.id == "ES-MD")
+    off = set()
+    for e in sc.events:
+        if e.type in ("vacaciones", "no_lectivo", "festivo"):
+            d = e.start
+            while d <= e.end:
+                off.add(d)
+                d += dt.timedelta(days=1)
+    d = dt.date(2027, 1, 1)
+    while d in off or d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    assert d == dt.date(2027, 1, 11)
+
+
+def test_clm_provinces_agree():
+    clm = [s for s in load_all() if s.subdivision == "ES-CM"]
+    assert len(clm) == 5
+    sig = {tuple((e.type, e.start, e.end) for e in s.events) for s in clm}
+    assert len(sig) == 1
+
+
+def test_rejects_source_not_https():
+    r = raw("ES-MD.yaml")
+    r["sources"]["orden"]["url"] = "http://www.bocm.es/x.pdf"
+    assert any("https" in e for e in errs_of(r))
+
+
+def test_rejects_unofficial_domain():
+    r = raw("ES-MD.yaml")
+    r["sources"]["orden"]["url"] = "https://www.micole.net/calendario.pdf"
+    assert any("dominio oficial" in e for e in errs_of(r))
+
+
+def test_copy_requires_cve():
+    r = raw("ES-CT.yaml")
+    del r["sources"]["ordre"]["cve"]
+    assert any("CVE" in e for e in errs_of(r))
+
+
+def test_copy_on_unknown_domain_rejected():
+    r = raw("ES-CT.yaml")
+    r["sources"]["ordre"]["url"] = "https://blog.example.com/orden.pdf"
+    assert any("copia" in e for e in errs_of(r))
+
+
+def test_rejects_undeclared_source():
+    r = raw("ES-MD.yaml")
+    r["events"][0]["source"] = "prensa"
+    assert any("no declarada" in e for e in errs_of(r))
+
+
+def test_rejects_end_before_start():
+    r = raw("ES-MD.yaml")
+    ev = next(e for e in r["events"] if e["type"] == "vacaciones")
+    ev["end"] = dt.date(2026, 12, 1)
+    assert any("antes de empezar" in e for e in errs_of(r))
+
+
+def test_rejects_outside_course():
+    r = raw("ES-MD.yaml")
+    r["events"].append({"type": "no_lectivo", "start": dt.date(2027, 9, 10), "name": "x", "source": "orden"})
+    assert any("fuera del curso" in e for e in errs_of(r))
+
+
+def test_rejects_missing_fin():
+    r = raw("ES-CT.yaml")
+    r["events"] = [e for e in r["events"] if not (e["type"] == "fin" and "eso" in e["levels"])]
+    assert any("eso necesita" in e for e in errs_of(r))
+
+
+def test_rejects_duplicate_inicio():
+    r = raw("ES-CT.yaml")
+    r["events"].append(copy.deepcopy(r["events"][0]))
+    assert any("infantil_primaria necesita" in e for e in errs_of(r))
+
+
+def test_rejects_overlap():
+    r = raw("ES-MD.yaml")
+    r["events"].append({"type": "no_lectivo", "start": dt.date(2026, 12, 30), "name": "x", "source": "orden"})
+    assert any("solapan" in e for e in errs_of(r))
+
+
+def test_rejects_holiday_outside_classes():
+    r = raw("ES-CM-AB.yaml")
+    r["events"].append({"type": "no_lectivo", "start": dt.date(2027, 6, 25), "name": "x", "source": "resolucion"})
+    assert any("fuera de las clases" in e for e in errs_of(r))
+
+
+def test_rejects_unknown_level_and_type():
+    r = raw("ES-MD.yaml")
+    r["events"][0]["levels"] = ["fp"]
+    r["events"][1]["type"] = "puente"
+    errs = errs_of(r)
+    assert any("niveles desconocidos" in e for e in errs)
+    assert any("tipo" in e for e in errs)
+
+
+def test_every_source_has_hash():
+    for sc in load_all():
+        for s in sc.sources.values():
+            assert len(s.get("sha256", "")) == 64
