@@ -46,6 +46,7 @@ OFFICIAL_DOMAINS = (
     "gobiernodecanarias.org",
     "caib.es",
     "euskadi.eus",
+    "aragon.es",
 )
 # laboral-social.com: copia del PDF original del BOC de Cantabria (boc.cantabria.es no responde a la caja).
 COPY_DOMAINS = ("paeria.cat", "alicante.es", "coruna.gal", "laboral-social.com")

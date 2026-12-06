@@ -4,11 +4,6 @@
   name: Andalucía
   norm: "8 resoluciones de las delegaciones territoriales (mayo de 2026)"
   hint: "Portal de escolarización de la Junta"
-- {id: ES-AR, name: Aragón}
-- id: ES-IB
-  name: Illes Balears
-  norm: "Resolución de 27-03-2026 (BOIB 41, 31-03-2026), modificada el 25-06-2026 (BOIB 82, 30-06-2026)"
-  hint: "La modificación (eboibfront/pdf/es/2026/82/1222864) solo toca horarios, no fechas. Falta el PDF del BOIB 41: la página de la Conselleria da 404 desde la caja."
 - id: ES-MC
   name: Región de Murcia
   norm: "Resolución de 8-06-2026 de la DG de Centros Educativos e Infraestructuras (BORM 11-06-2026), con un anexo modificado el 12-07-2026"

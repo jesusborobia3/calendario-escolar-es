@@ -19,6 +19,8 @@ Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma o
 | Castilla y León | Orden EDU/478/2026 (BOCYL 101, 28-05-2026), cuadrada con el ICS de la Consejería | ✅ |
 | Principado de Asturias | Resolución de 13-05-2026 (BOPA 103, 01-06-2026) | ✅ |
 | Cantabria | Orden EDU/10/2026 (BOC 75, 21-04-2026, CVE-2026-3151); copia del PDF del BOC con hash | ✅ |
+| Illes Balears | Resolución de 27-03-2026 (BOIB 41, 31-03-2026), modificada en el BOIB 82 (30-06-2026) solo en horarios | ✅ |
+| Aragón (Huesca, Teruel y Zaragoza) | Resolución de 29-04-2025 (BOA 88, 12-05-2025), que aprueba los cursos 2025-26 y 2026-27; un archivo por provincia | ✅ |
 | País Vasco | Cada centro fija su calendario dentro de unos mínimos | no se publica (ver `data/gaps.yaml`) |
 | Resto (incluida Ceuta) | — | en `data/gaps.yaml` |
 

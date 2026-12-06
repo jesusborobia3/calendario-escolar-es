@@ -1,0 +1,37 @@
+# Illes Balears, curso 2026-2027.
+# Resolución del consejero de Educación y Universidades de 27-03-2026 (BOIB núm. 41, 31-03-2026, edicto 3179),
+# modificada por la Resolución publicada en el BOIB núm. 82 (30-06-2026, edicto 6502), que solo cambia horarios
+# y la redacción de los apartados quinto, sexto y octavo: ninguna fecha.
+id: ES-IB
+name: Illes Balears
+subdivision: ES-IB
+course: 2026-2027
+sources:
+  resolucion:
+    title: "Resolución del consejero de Educación y Universidades por la que se establece el calendario escolar del curso 2026-2027 para los centros docentes no universitarios de la comunidad autónoma de las Illes Balears (BOIB núm. 41, 31-03-2026)"
+    url: https://www.caib.es/eboibfront/pdf/es/2026/41/1216209
+    published: 2026-03-31
+    kind: boletin
+    cve: BOIB-41-2026-3179
+    sha256: 8b3796a5dcbabfb7592a6b1c022e96d110000958d254b25262953351e0598193
+  modificacion:
+    title: "Resolución del consejero de Educación y Universidades por la que se modifica la Resolución de 27 de marzo de 2026 (BOIB núm. 82, 30-06-2026)"
+    url: https://www.caib.es/eboibfront/pdf/es/2026/82/1222864
+    published: 2026-06-30
+    kind: boletin
+    cve: BOIB-82-2026-6502
+    sha256: 241c57ff4fa18636d09ad8d2b6b1050ba874735fc9867e51c5c4e79439ce1943
+notes:
+  - "Infantil, primaria, ESO y bachillerato tienen las mismas fechas: del 10-09-2026 al 18-06-2027, 176 días lectivos (cuarto.4)."
+  - "2.º de bachillerato acaba el 20-05-2027 si el alumno titula (cuarto.7); no se exporta como fecha propia."
+  - "El 6 de enero de 2027 es festivo, pero cae dentro de las vacaciones de Navidad; el 1 de noviembre de 2026 es domingo."
+  - "Cada centro añade sus dos fiestas locales y dos días de libre disposición (séptimo.2 y séptimo.4): no están incluidos. Por eso el ICS da 180 días lectivos y no 176."
+events:
+  - {type: inicio, start: 2026-09-10, name: "Inicio de las clases", source: resolucion, ref: "cuarto.4"}
+  - {type: fin, start: 2027-06-18, name: "Fin de las clases", source: resolucion, ref: "cuarto.4"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional de España", source: resolucion, ref: "séptimo.1"}
+  - {type: festivo, start: 2026-12-08, name: "Inmaculada Concepción", source: resolucion, ref: "séptimo.1"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-06, name: "Vacaciones de Navidad", source: resolucion, ref: "sexto.1"}
+  - {type: no_lectivo, start: 2027-02-26, name: "Fiesta escolar unificada", source: resolucion, ref: "séptimo.1"}
+  - {type: festivo, start: 2027-03-01, name: "Día de las Illes Balears", source: resolucion, ref: "séptimo.1"}
+  - {type: vacaciones, start: 2027-03-25, end: 2027-04-04, name: "Vacaciones de Pascua", source: resolucion, ref: "sexto.1"}

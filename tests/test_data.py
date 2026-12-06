@@ -184,7 +184,8 @@ def test_back_to_school_after_easter():
     # Primer día lectivo tras Semana Santa / Pascua, comprobado en cada texto oficial.
     expected = {"ES-VC": dt.date(2027, 4, 6), "ES-ML": dt.date(2027, 4, 5),
                 "ES-GA": dt.date(2027, 3, 30), "ES-EX": dt.date(2027, 3, 30), "ES-MD": dt.date(2027, 3, 30),
-                "ES-CN": dt.date(2027, 3, 29), "ES-CB": dt.date(2027, 3, 29), "ES-CL": dt.date(2027, 3, 31), "ES-AS": dt.date(2027, 3, 29)}
+                "ES-CN": dt.date(2027, 3, 29), "ES-CB": dt.date(2027, 3, 29), "ES-CL": dt.date(2027, 3, 31), "ES-AS": dt.date(2027, 3, 29),
+                "ES-IB": dt.date(2027, 4, 5)}
     for sc in load_all():
         if sc.id not in expected:
             continue
@@ -257,3 +258,48 @@ def test_cantabria_november_week_and_copy():
     fins = {lv: e.start for e in cb.events if e.type == "fin" for lv in e.levels}
     assert fins == {"infantil_primaria": dt.date(2027, 6, 23), "eso": dt.date(2027, 6, 24),
                     "bachillerato": dt.date(2027, 6, 24)}
+
+
+def test_balears_same_dates_all_levels_and_amendment():
+    ib = next(s for s in load_all() if s.id == "ES-IB")
+    starts = {lv: e.start for e in ib.events if e.type == "inicio" for lv in e.levels}
+    fins = {lv: e.start for e in ib.events if e.type == "fin" for lv in e.levels}
+    assert set(starts.values()) == {dt.date(2026, 9, 10)} and len(starts) == 3
+    assert set(fins.values()) == {dt.date(2027, 6, 18)} and len(fins) == 3
+    # La modificación del BOIB 82 no cambia fechas, pero queda como fuente.
+    assert set(ib.sources) == {"resolucion", "modificacion"}
+    assert any(e.start == dt.date(2027, 2, 26) and e.type == "no_lectivo" for e in ib.events)
+
+
+def test_balears_lective_days_match_176_plus_center_days():
+    # 176 días lectivos oficiales (cuarto.4) + 2 fiestas locales + 2 de libre disposición (séptimo.2 y .4),
+    # que fija cada centro y no se exportan.
+    ib = next(s for s in load_all() if s.id == "ES-IB")
+    off = set()
+    for e in ib.events:
+        if e.type in ("vacaciones", "no_lectivo", "festivo"):
+            d = e.start
+            while d <= e.end:
+                off.add(d)
+                d += dt.timedelta(days=1)
+    d, n = dt.date(2026, 9, 10), 0
+    while d <= dt.date(2027, 6, 18):
+        n += d.weekday() < 5 and d not in off
+        d += dt.timedelta(days=1)
+    assert n == 176 + 4
+
+
+def test_aragon_provincial_days_differ():
+    # BOA 88 (12-05-2025), decimosexto.4: lo único que cambia entre provincias.
+    prov = {s.id: {e.start for e in s.events if e.name.startswith("Vacaciones provinciales")}
+            for s in load_all() if s.id.startswith("ES-AR-")}
+    assert prov == {
+        "ES-AR-HU": {dt.date(2027, 2, 18), dt.date(2027, 5, 3)},
+        "ES-AR-TE": {dt.date(2027, 2, 18), dt.date(2027, 4, 26)},
+        "ES-AR-Z": {dt.date(2026, 10, 13), dt.date(2027, 5, 3)},
+    }
+    for s in load_all():
+        if s.id.startswith("ES-AR-"):
+            starts = {lv: e.start for e in s.events if e.type == "inicio" for lv in e.levels}
+            assert starts == {"infantil_primaria": dt.date(2026, 9, 8), "eso": dt.date(2026, 9, 8),
+                              "bachillerato": dt.date(2026, 9, 9)}
