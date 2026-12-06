@@ -1,0 +1,35 @@
+# Ceuta, curso 2026-2027.
+# Calendario escolar de la Dirección Provincial de Ceuta (Ministerio de Educación, FP y Deportes), publicado el 12-06-2026
+# en el portal de la Dirección Provincial. Es un calendario de colores sin texto de fechas: se leyó con PyMuPDF
+# cruzando el color de fondo de cada día con la leyenda (tools/colorcal.py).
+id: ES-CE
+name: Ceuta
+subdivision: ES-CE
+course: 2026-2027
+sources:
+  calendario:
+    title: "Calendario escolar 2026-2027 de la Dirección Provincial de Ceuta"
+    url: https://www.educacionfpydeportes.gob.es/dam/jcr:a9cf685a-32f4-480f-8878-c06cae54fc37/26-070-01-calendario-escolar-26-27-v1-2.pdf
+    published: 2026-06-12
+    kind: datos_oficiales
+    sha256: cd70d11af0df6b35030802616c61bffdbfa0b7b113d23bed595538d8a2bacfeb
+notes:
+  - "El 2 de septiembre (Día de Ceuta) también es festivo, pero cae antes del inicio de las clases."
+  - "Los festivos del 10-03 y el 17-05 coinciden con el fin del Ramadán y la Fiesta del Sacrificio, que dependen de la luna; el calendario solo los marca como «días de fiestas»."
+  - "Los días de libre disposición los fija la Dirección Provincial para todos los centros."
+  - "Las actividades académicas terminan el 30-06-2027; las lectivas, el 23-06."
+events:
+  - {type: inicio, start: 2026-09-08, levels: [infantil_primaria, eso, bachillerato], name: "Inicio de las clases", source: calendario, ref: "Leyenda: inicio de clases de Especial, Infantil, Primaria, ESO y Bachillerato"}
+  - {type: fin, start: 2027-06-23, levels: [infantil_primaria, eso, bachillerato], name: "Fin de las clases", source: calendario, ref: "Leyenda: fin de actividades lectivas"}
+  - {type: festivo, start: 2026-10-12, name: "Fiesta Nacional de España", source: calendario, ref: "Leyenda: días de fiestas"}
+  - {type: no_lectivo, start: 2026-11-02, end: 2026-11-03, name: "Días de libre disposición", source: calendario, ref: "Leyenda: días de libre disposición"}
+  - {type: no_lectivo, start: 2026-12-07, name: "Día de libre disposición", source: calendario, ref: "Leyenda: días de libre disposición"}
+  - {type: festivo, start: 2026-12-08, name: "Inmaculada Concepción", source: calendario, ref: "Leyenda: días de fiestas"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-07, name: "Vacaciones de Navidad", source: calendario, ref: "Leyenda: vacaciones de Navidad"}
+  - {type: no_lectivo, start: 2027-01-08, name: "Día de libre disposición", source: calendario, ref: "Leyenda: días de libre disposición"}
+  - {type: no_lectivo, start: 2027-02-12, name: "Día de libre disposición", source: calendario, ref: "Leyenda: días de libre disposición"}
+  - {type: festivo, start: 2027-03-10, name: "Festivo (fin del Ramadán)", source: calendario, ref: "Leyenda: días de fiestas"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-26, name: "Vacaciones de Semana Santa", source: calendario, ref: "Leyenda: Semana Santa"}
+  - {type: no_lectivo, start: 2027-03-29, end: 2027-04-02, name: "Días de libre disposición", source: calendario, ref: "Leyenda: días de libre disposición"}
+  - {type: festivo, start: 2027-05-17, name: "Festivo (Fiesta del Sacrificio)", source: calendario, ref: "Leyenda: días de fiestas"}
+  - {type: no_lectivo, start: 2027-05-18, name: "Día de libre disposición", source: calendario, ref: "Leyenda: días de libre disposición"}

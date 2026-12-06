@@ -303,3 +303,17 @@ def test_aragon_provincial_days_differ():
             starts = {lv: e.start for e in s.events if e.type == "inicio" for lv in e.levels}
             assert starts == {"infantil_primaria": dt.date(2026, 9, 8), "eso": dt.date(2026, 9, 8),
                               "bachillerato": dt.date(2026, 9, 9)}
+
+
+def test_ceuta_from_colour_calendar():
+    # Leído con tools/colorcal.py del PDF de la Dirección Provincial (12-06-2026).
+    ce = next(s for s in load_all() if s.id == "ES-CE")
+    starts = {e.start for e in ce.events if e.type == "inicio"}
+    assert starts == {dt.date(2026, 9, 8)}
+    off = {(e.type, e.start, e.end) for e in ce.events}
+    assert ("vacaciones", dt.date(2026, 12, 23), dt.date(2027, 1, 7)) in off
+    assert ("no_lectivo", dt.date(2027, 3, 29), dt.date(2027, 4, 2)) in off
+    # Mismo Ministerio que Melilla: la Navidad y la Semana Santa coinciden.
+    ml = next(s for s in load_all() if s.id == "ES-ML")
+    vac = lambda s: {(e.start, e.end) for e in s.events if e.type == "vacaciones"}
+    assert vac(ce) == vac(ml)

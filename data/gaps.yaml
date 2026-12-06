@@ -21,4 +21,3 @@
   name: La Rioja
   norm: "Resolución 34/2026, de 14 de abril, de la Consejería de Educación y Empleo (BOR, abril de 2026)"
   hint: "larioja.org devuelve 403 (Cloudflare) a la caja y a WebFetch; falta el PDF del BOR"
-- {id: ES-CE, name: Ceuta, hint: "El calendario de la Dirección Provincial (26-070-01-calendario-escolar-26-27-v1.pdf) da 404 el 04-12; falta la resolución del Ministerio para Ceuta (la de Melilla sí está)"}

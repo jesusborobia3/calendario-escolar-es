@@ -22,7 +22,8 @@ Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma o
 | Illes Balears | Resolución de 27-03-2026 (BOIB 41, 31-03-2026), modificada en el BOIB 82 (30-06-2026) solo en horarios | ✅ |
 | Aragón (Huesca, Teruel y Zaragoza) | Resolución de 29-04-2025 (BOA 88, 12-05-2025), que aprueba los cursos 2025-26 y 2026-27; un archivo por provincia | ✅ |
 | País Vasco | Cada centro fija su calendario dentro de unos mínimos | no se publica (ver `data/gaps.yaml`) |
-| Resto (incluida Ceuta) | — | en `data/gaps.yaml` |
+| Ceuta | Calendario de la Dirección Provincial (12-06-2026), un PDF de colores leído con `tools/colorcal.py` (PyMuPDF) | ✅ |
+| Resto | — | en `data/gaps.yaml` |
 
 ## Datos
 
