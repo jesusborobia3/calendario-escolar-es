@@ -1,0 +1,30 @@
+# Cantabria, curso 2026-2027.
+# Orden EDU/10/2026, de 24 de marzo (BOC núm. 75, 21-04-2026, CVE-2026-3151).
+# boc.cantabria.es no respondió desde la caja el 06-12 (timeout); se usa el PDF original del BOC
+# (cabecera, paginación y CVE del boletín) alojado en laboral-social.com, con su hash.
+id: ES-CB
+name: Cantabria
+subdivision: ES-CB
+course: 2026-2027
+sources:
+  orden:
+    title: "Orden EDU/10/2026, de 24 de marzo, por la que se establece el calendario escolar para el curso 2026-2027 para centros docentes no universitarios (BOC núm. 75, 21-04-2026)"
+    url: https://www.laboral-social.com/sites/laboral-social.com/files/calendario-escolar-cantabria-2026-2027.pdf
+    published: 2026-04-21
+    kind: copia_oficial
+    cve: CVE-2026-3151
+    sha256: 0959c157c3f598f921046b4c77a1938789d287a77d045e1e8da83290581474d9
+notes:
+  - "Bachillerato acaba el 24 de junio según el punto cuarto.2.º; la orden no da otra fecha para 2.º de bachillerato."
+  - "El 1 y el 6 de enero y el 25 y 26 de marzo de 2027 son no lectivos aunque no se declaren festivos (punto octavo)."
+  - "Si un día lectivo se declara festivo (local, autonómico o nacional), el fin de curso se retrasa en esos centros (punto octavo). Las fiestas locales no se exportan."
+events:
+  - {type: inicio, start: 2026-09-08, levels: [infantil_primaria], name: "Inicio de las clases", source: orden, ref: "cuarto.1.º"}
+  - {type: inicio, start: 2026-09-09, levels: [eso, bachillerato], name: "Inicio de las clases", source: orden, ref: "cuarto.2.º"}
+  - {type: fin, start: 2027-06-23, levels: [infantil_primaria], name: "Fin de las clases", source: orden, ref: "cuarto.1.º"}
+  - {type: fin, start: 2027-06-24, levels: [eso, bachillerato], name: "Fin de las clases", source: orden, ref: "cuarto.2.º"}
+  - {type: no_lectivo, start: 2026-11-02, end: 2026-11-06, name: "Días no lectivos (semana de noviembre)", source: orden, ref: "octavo"}
+  - {type: vacaciones, start: 2026-12-23, end: 2027-01-10, name: "Vacaciones de Navidad", source: orden, ref: "octavo"}
+  - {type: no_lectivo, start: 2027-02-10, end: 2027-02-12, name: "Días no lectivos (Carnaval)", source: orden, ref: "octavo"}
+  - {type: vacaciones, start: 2027-03-22, end: 2027-03-28, name: "Vacaciones de Semana Santa", source: orden, ref: "octavo"}
+  - {type: no_lectivo, start: 2027-05-03, end: 2027-05-04, name: "Días no lectivos", source: orden, ref: "octavo"}

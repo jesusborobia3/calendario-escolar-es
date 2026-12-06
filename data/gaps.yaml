@@ -9,13 +9,21 @@
   name: Illes Balears
   norm: "Resolución de 27-03-2026 (BOIB 41, 31-03-2026), modificada el 25-06-2026 (BOIB 82, 30-06-2026)"
   hint: "La modificación (eboibfront/pdf/es/2026/82/1222864) solo toca horarios, no fechas. Falta el PDF del BOIB 41: la página de la Conselleria da 404 desde la caja."
-- {id: ES-CB, name: Cantabria}
-- {id: ES-MC, name: Región de Murcia}
-- {id: ES-NC, name: Navarra}
+- id: ES-MC
+  name: Región de Murcia
+  norm: "Resolución de 8-06-2026 de la DG de Centros Educativos e Infraestructuras (BORM 11-06-2026), con un anexo modificado el 12-07-2026"
+  hint: "borm.es responde con un captcha (Radware) a la caja y a WebFetch; hace falta el PDF del BORM"
+- id: ES-NC
+  name: Navarra
+  norm: "Sin localizar el 06-12; la Resolución 333/2026 (instrucciones del curso) no es el calendario"
+  hint: "educacion.navarra.es no responde a la caja. Según la prensa, infantil y primaria empiezan entre el 4 y el 8 de septiembre según el centro: comprobar si hay calendario único"
 - id: ES-PV
   name: País Vasco
   norm: "Resoluciones de la Viceconsejería de Políticas Educativas (abril de 2026), una por etapa"
   reason: "No hay calendario único: cada centro fija el suyo dentro de unos mínimos (clases no antes del 7-09 ni después del 18-06 en infantil y primaria; Navidad al menos del 24-12 al 06-01)."
   hint: "euskadi.eus/contenidos/informacion/cee_organizacioncentros_calend/es_def/adjuntos/2026_2027/"
-- {id: ES-RI, name: La Rioja}
+- id: ES-RI
+  name: La Rioja
+  norm: "Resolución 34/2026, de 14 de abril, de la Consejería de Educación y Empleo (BOR, abril de 2026)"
+  hint: "larioja.org devuelve 403 (Cloudflare) a la caja y a WebFetch; falta el PDF del BOR"
 - {id: ES-CE, name: Ceuta, hint: "El calendario de la Dirección Provincial (26-070-01-calendario-escolar-26-27-v1.pdf) da 404 el 04-12; falta la resolución del Ministerio para Ceuta (la de Melilla sí está)"}

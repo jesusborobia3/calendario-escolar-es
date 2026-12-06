@@ -47,7 +47,8 @@ OFFICIAL_DOMAINS = (
     "caib.es",
     "euskadi.eus",
 )
-COPY_DOMAINS = ("paeria.cat", "alicante.es", "coruna.gal")
+# laboral-social.com: copia del PDF original del BOC de Cantabria (boc.cantabria.es no responde a la caja).
+COPY_DOMAINS = ("paeria.cat", "alicante.es", "coruna.gal", "laboral-social.com")
 
 
 class ValidationError(Exception):

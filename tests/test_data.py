@@ -184,7 +184,7 @@ def test_back_to_school_after_easter():
     # Primer día lectivo tras Semana Santa / Pascua, comprobado en cada texto oficial.
     expected = {"ES-VC": dt.date(2027, 4, 6), "ES-ML": dt.date(2027, 4, 5),
                 "ES-GA": dt.date(2027, 3, 30), "ES-EX": dt.date(2027, 3, 30), "ES-MD": dt.date(2027, 3, 30),
-                "ES-CN": dt.date(2027, 3, 29), "ES-CL": dt.date(2027, 3, 31), "ES-AS": dt.date(2027, 3, 29)}
+                "ES-CN": dt.date(2027, 3, 29), "ES-CB": dt.date(2027, 3, 29), "ES-CL": dt.date(2027, 3, 31), "ES-AS": dt.date(2027, 3, 29)}
     for sc in load_all():
         if sc.id not in expected:
             continue
@@ -247,3 +247,13 @@ def test_datos_oficiales_needs_official_domain():
 def test_basque_country_is_a_gap_with_reason():
     pv = next(g for g in load_gaps() if g["id"] == "ES-PV")
     assert "centro" in pv["reason"]
+
+
+def test_cantabria_november_week_and_copy():
+    cb = next(s for s in load_all() if s.id == "ES-CB")
+    assert cb.sources["orden"]["cve"] == "CVE-2026-3151"
+    nov = [e for e in cb.events if e.start == dt.date(2026, 11, 2)]
+    assert nov and nov[0].end == dt.date(2026, 11, 6)
+    fins = {lv: e.start for e in cb.events if e.type == "fin" for lv in e.levels}
+    assert fins == {"infantil_primaria": dt.date(2027, 6, 23), "eso": dt.date(2027, 6, 24),
+                    "bachillerato": dt.date(2027, 6, 24)}
