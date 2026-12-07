@@ -20,7 +20,20 @@ def main(argv=None):
             xmas = next((e for e in sc.events if e.type == "vacaciones" and e.start.month == 12), None)
             print(f"{sc.id:10} {ini.get(LEVELS[0])} → {fin.get(LEVELS[0])}  Navidad {xmas.start} – {xmas.end}")
         return 0
-    print("uso: python -m calesc [validate|summary]")
+    if cmd == "build":
+        from pathlib import Path
+
+        from .export import build
+        errs = validate_all()
+        if errs:
+            for e in errs:
+                print("ERROR", e)
+            return 1
+        out = Path(argv[1] if len(argv) > 1 else "dist")
+        files = build(out)
+        print(f"{len(files)} archivos en {out}/")
+        return 0
+    print("uso: python -m calesc [validate|summary|build [dir]]")
     return 2
 
 

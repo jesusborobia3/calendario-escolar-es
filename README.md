@@ -1,6 +1,6 @@
 # calendario-escolar-es
 
-School calendar 2026-2027 for each Spanish region (and province where it differs), with the official source of every date. ICS feeds, JSON and an OpenHolidays-style CSV are coming next.
+School calendar 2026-2027 for each Spanish region (and province where it differs), with the official source of every date. `python -m calesc build` writes ICS feeds (one per region and one per region and school level), a JSON file and an OpenHolidays-style CSV.
 
 Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma oficial (BOCM, DOGC, resoluciones provinciales…) de cada fecha.
 
@@ -30,6 +30,21 @@ Calendario escolar 2026-2027 por comunidad autónoma y provincia, con la norma o
 `data/<id>.yaml`: un archivo por ámbito. Cada evento tiene `type` (`inicio`, `fin`, `vacaciones`, `festivo`, `no_lectivo`), `start`, `end`, `levels` (`infantil_primaria`, `eso`, `bachillerato`; si falta, todos) y `source`, que apunta a una fuente con URL oficial, fecha de publicación y hash SHA-256 del PDF. `kind: datos_oficiales` sirve para un ICS o dataset de la propia consejería.
 
 Qué no está: fiestas locales, días de libre disposición que elige cada centro y fiestas de 2027 que la orden no enumera. **Manda el calendario de tu centro.**
+
+## Exportar
+
+```
+python -m calesc build dist
+```
+
+Escribe en `dist/`:
+
+- `ics/<id>.ics`: todo el curso del ámbito; si un evento es solo de algunos niveles, lo dice entre paréntesis.
+- `ics/<id>/<nivel>.ics`: solo lo que afecta a `infantil_primaria`, `eso` o `bachillerato`.
+- `calendario-escolar-2026-2027.json`: ámbitos, fuentes, eventos y huecos (`gaps`).
+- `openholidays/holidays.school.2026-2027.csv`: mismo formato que los `holidays.school.*.csv` de [OpenHolidays](https://github.com/openpotato/openholidaysapi.data) (`;`, BOM, `School` y `EndOfLessons`). Es la vista de infantil y primaria, sin festivos (OpenHolidays los tiene en `holidays.public.csv`) y sin el verano, que depende del curso siguiente. Si todas las provincias de una comunidad comparten un periodo, sale una sola fila `Regional`.
+
+Los ICS son deterministas: el UID sale del ámbito, el tipo, las fechas, los niveles y el nombre, y el `DTSTAMP`, de la fecha de la fuente. Si se corrige una fecha, el evento viejo desaparece de las suscripciones y entra el nuevo. Cada evento lleva en la descripción la norma, el apartado y el enlace.
 
 ## Validar
 
