@@ -1,0 +1,167 @@
+{
+ "checked": "2026-12-06",
+ "links": {
+  "https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-EX:resolucion"
+   ]
+  },
+  "https://dogv.gva.es/datos/2026/06/18/pdf/2026_20810_es.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-VC:resolucion"
+   ]
+  },
+  "https://educacio.paeria.cat/ca/escolaritzacio/copy_of_calendari-escolar/ordre-edf662026-de-22-dabril-per-la-qual-sestableix-el-calendari-escolar-dels-cursos-2026-2027-2027-2028-2028-2029.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CT:ordre"
+   ]
+  },
+  "https://educacion.castillalamancha.es/sites/default/files/2026-06/ALBACETE%20-%20RESOLUCION%20CALENDARIO%20ESCOLAR%20PROVINCIAL%202026-2027%20ALBACETE.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CM-AB:resolucion"
+   ]
+  },
+  "https://educacion.castillalamancha.es/sites/default/files/2026-06/CUENCA%20-%20RESOLUCION%20CALENDARIO%20ESCOLAR%20PROVINCIAL%202026-2027%20CUENCA.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CM-CU:resolucion"
+   ]
+  },
+  "https://educacion.castillalamancha.es/sites/default/files/2026-06/GUADALAJARA%20-%20RESOLUCION%20CALENDARIO%20ESCOLAR%20PROVINCIAL%202026-2027%20GUADALAJARA.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CM-GU:resolucion"
+   ]
+  },
+  "https://educacion.castillalamancha.es/sites/default/files/2026-06/RESOLUCI%C3%93N%20CALENDARIO%20ESCOLAR%20PROVINCIAL%20CIUDAD%20REAL%2026-27.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CM-CR:resolucion"
+   ]
+  },
+  "https://educacion.castillalamancha.es/sites/default/files/2026-06/TOLEDO%20-%20RESOLUCION%20CALENDARIO%20ESCOLAR%20PROVINCIAL%202026-2027%20TOLEDO.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CM-TO:resolucion"
+   ]
+  },
+  "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CN:resolucion"
+   ]
+  },
+  "https://www.asturias.es/bopa/2026/06/01/2026-04361.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-AS:resolucion"
+   ]
+  },
+  "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1392479120808": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-AR-HU:resolucion",
+    "ES-AR-TE:resolucion",
+    "ES-AR-Z:resolucion"
+   ]
+  },
+  "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-MD:orden"
+   ]
+  },
+  "https://www.caib.es/eboibfront/pdf/es/2026/41/1216209": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-IB:resolucion"
+   ]
+  },
+  "https://www.caib.es/eboibfront/pdf/es/2026/82/1222864": {
+   "fails": 0,
+   "state": "blocked",
+   "status": 403,
+   "where": [
+    "ES-IB:modificacion"
+   ]
+  },
+  "https://www.coruna.gal/descarga/1453921314408/orden-de-14-de-junio_calendario-escolar-2026_27.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-GA:orden"
+   ]
+  },
+  "https://www.educa.jcyl.es/es/calendario-escolar-e1c54.ficheros/1893084-BOCYL-D-28052026-101-28.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CL:orden"
+   ]
+  },
+  "https://www.educa.jcyl.es/es/calendario-escolar-e1c54.ficheros/1920564-Calendario%20escolar%202026-27.ics": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CL:ics"
+   ]
+  },
+  "https://www.educacionfpydeportes.gob.es/dam/jcr:97a96fff-bae7-4388-a5ec-bb6b7e564abc/resolucion-calendario-escolar-26-27.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-ML:resolucion"
+   ]
+  },
+  "https://www.educacionfpydeportes.gob.es/dam/jcr:a9cf685a-32f4-480f-8878-c06cae54fc37/26-070-01-calendario-escolar-26-27-v1-2.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CE:calendario"
+   ]
+  },
+  "https://www.laboral-social.com/sites/laboral-social.com/files/calendario-escolar-cantabria-2026-2027.pdf": {
+   "fails": 0,
+   "state": "ok",
+   "status": 200,
+   "where": [
+    "ES-CB:orden"
+   ]
+  }
+ }
+}

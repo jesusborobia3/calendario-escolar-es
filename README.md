@@ -46,6 +46,18 @@ Escribe en `dist/`:
 
 Los ICS son deterministas: el UID sale del ámbito, el tipo, las fechas, los niveles y el nombre, y el `DTSTAMP`, de la fecha de la fuente. Si se corrige una fecha, el evento viejo desaparece de las suscripciones y entra el nuevo. Cada evento lleva en la descripción la norma, el apartado y el enlace.
 
+## Web
+
+```
+python -m calesc site _site
+```
+
+Genera lo mismo que `build` y, encima, `index.html`: una ficha por ámbito con inicio y fin por nivel, vacaciones, festivos y días no lectivos, la norma de cada fecha y tres formas de suscribirse (`webcal://`, Google Calendar y descarga). Funciona sin JavaScript; `app.js` solo filtra por ámbito y nivel (`?a=ES-MD&n=eso`). `pages.yml` la publica en cada push a `main`.
+
+## Fuentes vigiladas
+
+`python -m calesc links --report report.md` descarga cada fuente y guarda el estado en `data/links.json`. Si el PDF de un boletín cambia de hash (una corrección de errores) o una fuente cae dos semanas seguidas, `links.yml` (los jueves) abre una issue `source-check`. Los 403 de los muros antirrobots no cuentan como caída.
+
 ## Validar
 
 ```

@@ -1,0 +1,24 @@
+name: CI
+
+# Cada PR y cada push: valida los YAML (fuente oficial para cada fecha), pasa los tests
+# y comprueba que la web se genera.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m calesc validate
+      - run: python -m pytest -q
+      - run: python -m calesc site _site

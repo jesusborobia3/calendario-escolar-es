@@ -1,0 +1,44 @@
+name: Comprobación semanal de fuentes
+
+# Jueves: descarga cada fuente oficial (1 s entre una y otra). Si un PDF cambia de hash
+# o una fuente cae dos semanas seguidas, abre una issue con la etiqueta "source-check".
+# El estado queda en data/links.json.
+on:
+  schedule:
+    - cron: "41 6 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m calesc links --report report.md
+      - name: Guardar estado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/links.json
+          git diff --cached --quiet || git commit -m "Data: comprobación de fuentes $(date -u +%Y-%m-%d)"
+          git push
+      - name: Abrir issue si hay algo que mirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s report.md ]; then
+            gh label create source-check --color FBCA04 --description "Comprobación semanal de fuentes" 2>/dev/null || true
+            gh issue create --title "Fuentes $(date -u +%Y-%m-%d)" --label source-check --body-file report.md
+          fi

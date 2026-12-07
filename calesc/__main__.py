@@ -33,7 +33,23 @@ def main(argv=None):
         files = build(out)
         print(f"{len(files)} archivos en {out}/")
         return 0
-    print("uso: python -m calesc [validate|summary|build [dir]]")
+    if cmd == "site":
+        from pathlib import Path
+
+        from .site import build_site
+        errs = validate_all()
+        if errs:
+            for e in errs:
+                print("ERROR", e)
+            return 1
+        out = Path(argv[1] if len(argv) > 1 else "_site")
+        files = build_site(out)
+        print(f"{len(files)} archivos en {out}/")
+        return 0
+    if cmd == "links":
+        from .links import main as links_main
+        return links_main(argv[1:])
+    print("uso: python -m calesc [validate|summary|build [dir]|site [dir]|links [--report f]]")
     return 2
 
 
