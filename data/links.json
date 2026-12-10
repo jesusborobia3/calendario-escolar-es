@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-10",
  "links": {
   "https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf": {
    "fails": 0,
@@ -101,8 +101,8 @@
   },
   "https://www.caib.es/eboibfront/pdf/es/2026/41/1216209": {
    "fails": 0,
-   "state": "ok",
-   "status": 200,
+   "state": "blocked",
+   "status": 403,
    "where": [
     "ES-IB:resolucion"
    ]
