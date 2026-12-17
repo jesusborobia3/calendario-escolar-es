@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-17",
  "links": {
   "https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf": {
    "fails": 0,
@@ -101,16 +101,16 @@
   },
   "https://www.caib.es/eboibfront/pdf/es/2026/41/1216209": {
    "fails": 0,
-   "state": "blocked",
-   "status": 403,
+   "state": "ok",
+   "status": 200,
    "where": [
     "ES-IB:resolucion"
    ]
   },
   "https://www.caib.es/eboibfront/pdf/es/2026/82/1222864": {
    "fails": 0,
-   "state": "blocked",
-   "status": 403,
+   "state": "ok",
+   "status": 200,
    "where": [
     "ES-IB:modificacion"
    ]
